@@ -26,7 +26,7 @@ public class Move extends Statement {...}
 public class TurnLeft extends Statement {...}
 ```
 
-<h2>Composition relation "has-a" ##
+## Composition relation "has-a" ##
 
 A concept is composed from other concepts when description of concept instance in an input sentence includes description of its subconcepts. In the grammar it is represented by the occurrence of non-terminals of subconcepts on the right-hand side of the rule corresponding to the composed concept.
 
