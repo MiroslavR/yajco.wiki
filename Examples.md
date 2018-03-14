@@ -30,7 +30,7 @@ This language example serves as simple example of multiple language concepts wit
 
 _**Model (class diagram):**_
 
-![examples/images/simpleRobot-diagram.png](examples/images/simpleRobot-diagram.png)
+[![examples/images/simpleRobot-diagram.png](examples/images/simpleRobot-diagram.png)](examples/images/simpleRobot-diagram.png)
 
 _**Sentence example:**_
 ```
@@ -64,7 +64,7 @@ Result of execution is actual evaluation of instructions in provided world. Befo
 
 _**Model (class diagram):**_
 
-![examples/images/robotKarel-diagram.png](examples/images/robotKarel-diagram.png)
+[![examples/images/robotKarel-diagram.png](examples/images/robotKarel-diagram.png)](examples/images/robotKarel-diagram.png)
 
 _**Sentence example:**_
   * map
@@ -201,7 +201,7 @@ Result of each sentence of this language is evaluation of mathematical expressio
 
 _**Model (class diagram):**_
 
-![examples/images/mathExpression-diagram.png](examples/images/mathExpression-diagram.png)
+[![examples/images/mathExpression-diagram.png](examples/images/mathExpression-diagram.png)](examples/images/mathExpression-diagram.png)
 
 _**Sentence example:**_
 ```
@@ -227,7 +227,7 @@ Result of execution is evaluation of expression in form of mathematical value. A
 
 _**Model (class diagram):**_
 
-![examples/images/extMathExpression-diagram.png](examples/images/extMathExpression-diagram.png)
+[![examples/images/extMathExpression-diagram.png](examples/images/extMathExpression-diagram.png)](examples/images/extMathExpression-diagram.png)
 
 _**Sentence example:**_
 ```
@@ -256,7 +256,7 @@ Result of execution of a language sentence is summary of described state machine
 
 _**Model (class diagram):**_
 
-![examples/images/stateMachine-diagram.png](examples/images/stateMachine-diagram.png)
+[![examples/images/stateMachine-diagram.png](examples/images/stateMachine-diagram.png)](examples/images/stateMachine-diagram.png)
 
 _**Sentence example:**_
 ```
@@ -294,7 +294,7 @@ Result of execution is transformation to instruction set and once again we displ
 
 _**Model (class diagram):**_
 
-![examples/images/deskNielsen-diagram.png](examples/images/deskNielsen-diagram.png)
+[![examples/images/deskNielsen-diagram.png](examples/images/deskNielsen-diagram.png)](examples/images/deskNielsen-diagram.png)
 
 _**Sentence example:**_
 ```
@@ -328,7 +328,7 @@ Parser for JSON format. Created by one of our bachelor student as part of YAJCo 
 
 _**Model (class diagram):**_
 
-![examples/images/json-diagram.png](examples/images/json-diagram.png)
+[![examples/images/json-diagram.png](examples/images/json-diagram.png)](examples/images/json-diagram.png)
 
 _**Sentence example:**_
 ```
@@ -358,7 +358,7 @@ Result of execution can be almost anything written in sentence. It is possible t
 
 _**Model (class diagram):**_
 
-![examples/images/imperLang-diagram.png](examples/images/imperLang-diagram.png)
+[![examples/images/imperLang-diagram.png](examples/images/imperLang-diagram.png)](examples/images/imperLang-diagram.png)
 
 _**Sentence example:**_
 ```
