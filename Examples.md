@@ -2,7 +2,7 @@ We want to provide you a few examples of languages created with YAJCo. You can d
 
 
 
-**Download all examples: [examples/yajco_examples.zip]()**
+**Download all examples: [yajco_examples.zip](examples/yajco_examples.zip)**
 
 You can use any Java IDE with support for Maven. Examples have been tested in
   * IntelliJ IDEA
