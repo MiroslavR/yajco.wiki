@@ -1,5 +1,3 @@
-# Publications #
-
 ## Published papers ##
 
   * Porubän, J.; Forgáč, M.; Sabo, M.; Běhálek, M., **Annotation Based Parser Generator**. Computer Science and Information Systems, Vol. 7, No. 2,pp. 291-307, 2010, [online](http://www.comsis.org/archive.php?show=ppr230-0911).

@@ -1,5 +1,3 @@
-# Download #
-
 ## Maven ##
 YAJCo tool uses Maven for including into Java projects, so **you don't need to download any archives - Maven does that for you**. You only need to specify correct dependency for your project in `pom.xml`.
 

@@ -1,5 +1,3 @@
-# Contact us #
-
 For inquiries about the YAJCo tool, please, feel free to contact any of our team members.
 
 Comments and suggestions for improvements will be welcome :-)

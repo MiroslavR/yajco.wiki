@@ -1,5 +1,3 @@
-# Getting started #
-
 You can start using YAJCo parser generator tool by following the steps descibed below. If you prefer to use existing more complex examples follow instructions in the [examples page](Examples).
 
 ## Maven builds ##
