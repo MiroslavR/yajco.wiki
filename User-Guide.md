@@ -4,7 +4,7 @@
 
 Each YAJCo project needs to have one [@Parser](#parser) annotation for specification of root concept and other options.
 
-In next lines you can find out a little more about our great YAJCo tool, or you can go straight to [examples](Examples) page and play with them and then return to this user guide. Either way, if you feel like something is not right or missing from this user guide, please [let us know](ContactUs).
+In next lines you can find out a little more about our great YAJCo tool, or you can go straight to [examples](Examples) page and play with them and then return to this user guide. Either way, if you feel like something is not right or missing from this user guide, please [let us know](Contact-Us).
 
 # Abstract Syntax Definition #
 
