@@ -14,9 +14,9 @@ Abstract syntax of the language consists of definition of language concepts and 
 
 Inheritance or implementation of the interface indicates that one concepts is a special case of its parent concepts, i.e. it can be used in all places where the parent concept is expected. YAJCo automatically uses inheritance relation between classes to construct appropriate grammar rules.
 
-| Classes                    | EBNF                                |
-|----------------------------|-------------------------------------|
-| [[images/inheritance.png]] | `Statement::= Move &#124; TurnLeft` |
+| Classes                    | EBNF                             |
+|----------------------------|----------------------------------|
+| [[images/inheritance.png]] | `Statement ::= Move \| TurnLeft` |
 
 ```java
 public abstract class Statement {...}
