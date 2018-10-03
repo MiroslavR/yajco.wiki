@@ -4,7 +4,7 @@
 
 Each YAJCo project needs to have one [@Parser](#parser) annotation for specification of root concept and other options.
 
-In next lines you can find out a little more about our great YAJCo tool, or you can go straight to [examples](Examples) page and play with them and then return to this user guide. Either way, if you feel like something is not right or missing from this user guide, please [let us know](Contact-Us).
+In next lines you can find out a little more about our great YAJCo tool, or you can go straight to [examples](https://github.com/kpi-tuke/yajco-examples) page and play with them and then return to this user guide. Either way, if you feel like something is not right or missing from this user guide, please [let us know](Contact-Us).
 
 # Abstract Syntax Definition #
 
@@ -57,7 +57,7 @@ A concept instance description can also contain a reference to instance of anoth
 
 In the object model this relation can be expressed using aggregation. YAJCo again uses constructor parameters as a place, where the relation is described. In this case, parameter is an identifier string marked with [@References](#references) annotation. YAJCo would automatically resolve the reference and inject actual object instance into field with the same type so constructor can actually ignore received identifier.
 
-Simple example of identifiers and references is provided in [Nielsen's DESK language](Examples#nielsens-desk-language). For more information about this feature, you can check our paper _[Declarative specification of references in DSLs](http://www.mendeley.com/download/public/27880491/6466511164/71085fd9b9fa436cefae3e71ed71111fcc8f2b06/dl.pdf)_
+Simple example of identifiers and references is provided in [Nielsen's DESK language](https://github.com/kpi-tuke/yajco-examples#nielsens-desk-language). For more information about this feature, you can check our paper _[Declarative specification of references in DSLs](http://www.mendeley.com/download/public/27880491/6466511164/71085fd9b9fa436cefae3e71ed71111fcc8f2b06/dl.pdf)_
 
 # Concrete Syntax Definition #
 
@@ -103,7 +103,7 @@ Since language concepts can contain not only other concepts, but also primitive 
 
 If you do not use `@Token` annotation YAJCo derives names of tokens from names o parameters. There are no preddefined tokens in YAJCo, so every token needs to be defined in [@Parser](#parser) annotation or with annotations inside concept classes.
 
-Examples of usage of `@Token` annotation are in all provided [examples](Examples) as it is common task to mark parameters as input values.
+Examples of usage of `@Token` annotation are in all provided [examples](https://github.com/kpi-tuke/yajco-examples) as it is common task to mark parameters as input values.
 
 # YAJCo annotations #
 In next section we will describe each annotation usable in YAJCo language specification.
@@ -226,7 +226,7 @@ define its priority and associativity.
     }
 ```
 
-For better practical understanding, see [Math expression language](Examples#math-expression-language) in examples or any other more complex example language.
+For better practical understanding, see [Math expression language](https://github.com/kpi-tuke/yajco-examples#math-expression-language) in examples or any other more complex example language.
 
 ### `@Parentheses` ###
 Parameters:
@@ -248,7 +248,7 @@ public abstract class Expression {
 }
 ```
 
-For better practical understanding, see [Math expression language](Examples#math-expression-language) in examples or any other more complex example language.
+For better practical understanding, see [Math expression language](https://github.com/kpi-tuke/yajco-examples#math-expression-language) in examples or any other more complex example language.
 
 ### `@Identifier` ###
 Parameter:
@@ -273,7 +273,7 @@ public class Parameter {
 }
 ```
 
-Simple example of identifiers and references is provided in [Nielsen's DESK language](Examples#nielsens-desk-language). For more information about this feature, you can check our paper _[Declarative specification of references in DSLs](http://www.mendeley.com/download/public/27880491/6466511164/71085fd9b9fa436cefae3e71ed71111fcc8f2b06/dl.pdf)_
+Simple example of identifiers and references is provided in [Nielsen's DESK language](https://github.com/kpi-tuke/yajco-examples#nielsens-desk-language). For more information about this feature, you can check our paper _[Declarative specification of references in DSLs](http://www.mendeley.com/download/public/27880491/6466511164/71085fd9b9fa436cefae3e71ed71111fcc8f2b06/dl.pdf)_
 
 ### `@References` ###
 Parameters:
@@ -326,7 +326,7 @@ public Transition(
 ...
 ```
 
-Simple example of identifiers and references is provided in [Nielsen's DESK language](Examples#nielsens-desk-language). For more information about this feature, you can check our paper _[Declarative specification of references in DSLs](http://www.mendeley.com/download/public/27880491/6466511164/71085fd9b9fa436cefae3e71ed71111fcc8f2b06/dl.pdf)_
+Simple example of identifiers and references is provided in [Nielsen's DESK language](https://github.com/kpi-tuke/yajco-examples#nielsens-desk-language). For more information about this feature, you can check our paper _[Declarative specification of references in DSLs](http://www.mendeley.com/download/public/27880491/6466511164/71085fd9b9fa436cefae3e71ed71111fcc8f2b06/dl.pdf)_
 
 ### `@FactoryMethod` ###
 Serves as marking annotation for specifying static methods, which will be included in creation of abstract syntax. Standard behaviour of YAJCo is to take all constructors as representation of concrete syntax for language concept (class). There can sometimes be problems with specification of all wanted concrete syntax notations with constructors, as they do not allow to have same signature even when annotations are different. Therefore it is sometimes required to create factory methods and mark them with our annotation.
@@ -473,7 +473,7 @@ Netbeans has problems with generated sources during compile time and sometimes c
 ## IntelliJ IDEA ##
 In IntelliJ IDEA it is required to use Maven building and running options instead of classical IDEs build and run options, as they are influencing annotated source code for YAJCo language specification in unexpected manner (mostly with Beaver parser generator, JavaCC parser generator seams OK)
 
-`Run` configuration should not use internal `make` but rather use Maven `package` or `compile` goals before running main class with configuration. See projects provided in [examples](Examples) section, as they contain properly configured _run configurations_ for IntelliJ IDEA
+`Run` configuration should not use internal `make` but rather use Maven `package` or `compile` goals before running main class with configuration.
 
 ## Eclipse ##
 Eclipse is pretty without problems, as long as you are able to run Maven builds. We have not experienced any problems, but user interface of Eclipse can be pretty problematic for beginner, so we are not recommending to use it as long as you don't have previous experience with it.
