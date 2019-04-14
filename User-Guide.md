@@ -63,7 +63,7 @@ Simple example of identifiers and references is provided in [Nielsen's DESK lang
 
 Concrete syntax (notation) for each language concept is specified in a form of annotations attached to class constructors (and factory methods). Constructors allow to describe how an object can be constructed from some input, so it is appropriate to use them also for constructing concept instances from the textual input of language sentence.
 
-The annotations allow to specify tokens, that would be used in concepts' concrete representation. Most of described annotations expect token specification as a parameter. Named tokens are defined in [@Parser](#parser) annotation in [@#TokenDef @TokenDef] option part. If token would be used only once, it can be specified directly in annotation. If specified string does not represents existing named token, it is taken as exact character sequence to be used in concrete syntax.
+The annotations allow to specify tokens, that would be used in concepts' concrete representation. Most of described annotations expect token specification as a parameter. Named tokens are defined in [@Parser](#parser) annotation in [@TokenDef](#TokenDef) option part. If token would be used only once, it can be specified directly in annotation. If specified string does not represents existing named token, it is taken as exact character sequence to be used in concrete syntax.
 
 ## Keywords and symbols ##
 
