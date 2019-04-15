@@ -92,11 +92,28 @@ Once a root concept is translated into a list of alternatives, it still requires
 
 If the root concept is annotated with `@Parentheses`, an alternative in the form of `LPAR nonterminal RPAR` is prepended to the list of alternatives. The nonterminal symbol refers to the root concept rule itself. `LPAR` and `RPAR` refer to the tokens of the left and right parenthesis, respectively. The semantic action for this alternative assigns the return value of the `nonterminal` node to the return value of the root concept rule. Here is an example of a parentheses alternative in an expression language:
 
-```
+```antlr
 T_LPAR nt_expression T_RPAR
 {
   $_retval = $nt_expression._retval;
 }
 ```
+
+Next, the precedence of operator alternatives must be resolved. They are sorted by precedence (as provided by the `@Operator` annotation) because that is how precedence is expressed in ANTLR4 grammars. Associativity, on the other hand, is expressed directly by marking an alternative. Alternatives with the same precedence are joined together with a subalternative in the place of the token they differ in. The semantic action checks the token type and executes the semantic action of one of the original alternatives. For example, alternatives `expr PLUS expr { [ACTION1] }` and `expr PLUS expr { [ACTION2] }` would be joined together like so:
+
+```antlr
+expr op=(PLUS | MINUS) expr
+{
+    switch ($ctx.op.getType()) {
+    case PLUS:
+        [ACTION1]
+        break;
+    case MINUS:
+        [ACTION2]
+        break;
+    }
+}
+```
+
 
 ## Algorithm 2: Translating a concrete concept to a list of alternatives
