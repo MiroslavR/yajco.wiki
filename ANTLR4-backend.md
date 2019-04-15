@@ -129,3 +129,42 @@ main returns [StartingConcept _retval] :
 It features a special `EOF` token at the end which forces the entire input sentence to be taken into account instead of possibly just a part of it. In other words, it disallows "garbage" after the text matching the starting rule. 
 
 ## Algorithm 2: Translating a concrete concept to a list of alternatives
+
+This algorithm takes a concrete concept as input and produces a list of alternatives as output. The notations (constructors or factory methods) of the concept are iterated over. Each notation represents a single alternative in the output list.
+
+The rest of this section details how a notation is translated to an alternative. When translating a notation, we start with two temporary data structures:
+
+* an empty alternative (sequence of grammar elements),
+* an empty list of arguments (Java expressions), that will be used to construct the final semantic action for the alternative.
+
+Next, the notation's parts are iterated over. A notation part can either represent a constructor parameter, or a keyword originating from the annotations `@Before` and `@After`. The keyword parts are in expected order unlike the annotations, e.g. `@After("TOKEN") Type param` produces the keyword part after the constructor parameter part.
+
+If a _keyword part_ is found, a terminal/token symbol is added to the alternative. Nothing is added to the argument list because that part does not contribute to abstract syntax.
+
+If a _constructor parameter_ part is found, a terminal or nonterminal symbol is added to the alternative depending on the parameter's type.
+
+Firstly, if the parameter part's type is _primitive_ or `String`, it is going to be a terminal symbol. If the parameter is annotated with `@Token`, the symbol is taken from the annotation; otherwise, the symbol is deduced from the parameter name. An expression for getting the text of the token is added to the argument list: `$ctx.TOKEN.getText()`. If the type is `String`, the token text is taken as is; otherwise it goes through conversion to string, e.g. `Integer.parseInt(...)` for `int`.
+
+Secondly, if the parameter part's type is a _reference type_ (concept class type), a nonterminal symbol for the concept is added to the alternative. An expression for getting the return value of the concept rule is added to the argument list: `$ctx.conceptRule._retval`. To reiterate, the field `_retval` is used to map the parse tree to the object model.
+
+Finally, if the parameter part's type is a _collection/array type_, a new rule is created and its symbol appended to the alternative. An expression for getting the return value of the new rule is added to the argument list: `$ctx.newRule._retval`. The RHS of this new rule depends on the parameter annotations `@Range` and `@Separator`. For example, for a range of [0, inf) and separator token `SEP`, the RHS would be:
+
+```antlr
+(innerRule (SEP innerRule)* )?
+```
+
+If the inner type is a reference type, `innerRule` refers to a concept rule; otherwise it refers to a token. At this time the inner type may not be another collection/array type. The semantic action of the new rule asks ANTLR4 for a list of nodes associated with the symbol `innerRule` via the expression `$ctx.innerRule()` and converts it to a list, set or array of concepts or primitives/strings depending on the exact parameter type. For example, for an array of `Concept` objects the action may look like this:
+
+```java
+$_retval = $ctx.concept()
+    .stream()
+    .map(elem -> elem._retval)
+    .toArray(Concept::new);
+```
+
+At this point all the notation parts are processed and the alternative and the argument list are filled. For making the final semantic action of the alternative, the expressions in the argument list are joined together in a constructor or factory method call. The object model element produced by the constructor is registered in the reference resolver and assigned as the return value of the concept rule. The action may look like this:
+
+```java
+$_retval = yajco.ReferenceResolver.getInstance().register(
+    new Concept(arg1, arg2, ...), arg1, arg2, ...);
+```
