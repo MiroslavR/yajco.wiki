@@ -68,9 +68,9 @@ Template for the lexer class, which is concerned with:
   2. Adaptation between the ANTLR4 and YAJCo lexer interfaces.
 
 Parameters:
-  * `lexerPackageName`
-  * `lexerClassName`
-  * `tokens`
-  * `skips`
-  * `firstUserTokenType`
+  * `lexerPackageName`: Package name of the lexer class.
+  * `lexerClassName`: Class name of the lexer.
+  * `tokens`: `Map<String, String>` mapping token type names to regular expressions.
+  * `skips`: `List<SkipDef>` specifying patterns to skip.
+  * `firstUserTokenType`: The number assigned to the first token type in ANTLR-generated parsers; `org.antlr.v4.runtime.Token.MIN_USER_TOKEN_TYPE` by default.
   * `Utilities`: `yajco.generator.util.Utilities` class.
