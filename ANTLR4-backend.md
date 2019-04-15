@@ -48,12 +48,12 @@ This sections describes the Apache Velocity templates used for class generation.
 Template for the parser wrapper, which provides ANTLR-independent interface and completes reference resolution after the ANTLR-generated parser is done parsing.
 
 Parameters:
-  * `ANTLRParserFullClassName`
-  * `ANTLRLexerFullClassName`
-  * `parserPackageName`
-  * `parserClassName`
-  * `mainElementClassName`
-  * `returnVarName`
+  * `ANTLRParserFullClassName`: Full class name of ANTLR-generated parser.
+  * `ANTLRLexerFullClassName`: Full class name of the lexer that the ANTLR-generated parser will use.
+  * `parserPackageName`: Package name of the parser wrapper.
+  * `parserClassName`: Simple class name of the parser wrapper.
+  * `mainElementClassName`: Class name of the main element of the user domain model.
+  * `returnVarName`: Name of the return value variable tied to context objects used to map the parser tree to the object model.
 
 ## `ParserException.javavm`
 Template for the parser exception class.
