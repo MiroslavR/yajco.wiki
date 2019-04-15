@@ -39,3 +39,31 @@ The backend consists of the following classes:
     * `CompositePart`: Abstract part consisting of multiple parts.
       * `AlternativePart`: Represents a list of alternatives, e.g. `x | y | z`.
       * `SequencePart`: Represents a sequence of parts, e.g. `x y z`.
+
+# Template overview
+
+Apache Velocity templates are used for class generation. The following templates are used:
+* `Parser.javavm`: Template for the parser wrapper, which provides ANTLR-independent interface and completes reference resolution after the ANTLR-generated parser is done parsing.
+
+  **Template parameters:**
+  * `ANTLRParserFullClassName`
+  * `ANTLRLexerFullClassName`
+  * `parserPackageName`
+  * `parserClassName`
+  * `mainElementClassName`
+  * `returnVarName`
+* `ParserException.javavm`: Template for the parser exception class.
+
+  **Template parameters:**
+  * `parserPackageName`: Package name where the parser wrapper resides.
+* `Lexer.javavm`: Template for the lexer class, which is concerned with:
+  1. Instantiating the YAJCo lexer with language-dependent token types and skips.
+  2. Adaptation between the ANTLR4 and YAJCo lexer interfaces.
+
+  **Template parameters:**
+  * `lexerPackageName`
+  * `lexerClassName`
+  * `tokens`
+  * `skips`
+  * `firstUserTokenType`
+  * `Utilities`: `yajco.generator.util.Utilities` class.
