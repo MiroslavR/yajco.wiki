@@ -79,3 +79,5 @@ Parameters:
 The grammar generation consists of two phases:
 1. Generating rules for concepts that are roots in the inheritance hierarchy. Notations of the subconcepts are merged into the RHS of the root concept rules to avoid indirect left recursion with operators.
 2. Generating rules for concepts that are _not_ roots in the inheritance hierarchy and do not have their own rule due to the merging mentioned above, but require that rule due to being in a composition relationship with some other concept.
+
+The context class of each rule is extended with a custom field for the return value of the rule, named `_retval`. The type of `_retval` varies depending on which object model element the rule is associated with.  That is used to map the parse tree to the object model. The semantic actions embedded in the generated grammar build this object model.
