@@ -114,6 +114,18 @@ expr op=(PLUS | MINUS) expr
     }
 }
 ```
+When all root concepts rules are generated, the following problem needs to be addressed: concept A _inherits_ from abstract concept B and another concept C _has_ concept A. Since the RHS of the rule A was merged into the rule B, a new rule for the concept A must be created. This is solved as follows:
 
+1. Find out constructor parameters with a reference type or a list/set/array type with an inner reference type.
+2. If that reference type associates with a concept without a rule, create a rule for it according to the algorithm for processing root concepts.
+
+Lastly, a new _main_ rule is a created that wraps the starting rule:
+```antlr
+main returns [StartingConcept _retval] :
+  startingRule EOF {
+    $_retval = $startingRule.ctx._retval;
+  };
+```
+It features a special `EOF` token at the end which forces the entire input sentence to be taken into account instead of possibly just a part of it. In other words, it disallows "garbage" after the text matching the starting rule. 
 
 ## Algorithm 2: Translating a concrete concept to a list of alternatives
