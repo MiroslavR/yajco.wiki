@@ -74,3 +74,8 @@ Parameters:
   * `skips`: `List<SkipDef>` specifying patterns to skip.
   * `firstUserTokenType`: The number assigned to the first token type in ANTLR-generated parsers; `org.antlr.v4.runtime.Token.MIN_USER_TOKEN_TYPE` by default.
   * `Utilities`: `yajco.generator.util.Utilities` class.
+
+# Grammar generation
+The grammar generation consists of two phases:
+1. Generating rules for concepts that are roots in the inheritance hierarchy. Notations of the subconcepts are merged into the RHS of the root concept rules to avoid indirect left recursion with operators.
+2. Generating rules for concepts that are _not_ roots in the inheritance hierarchy and do not have their own rule due to the merging mentioned above, but require that rule due to being in a composition relationship with some other concept.
