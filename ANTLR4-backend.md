@@ -82,15 +82,17 @@ The grammar generation consists of two phases:
 
 The context class of each rule is extended with a custom field for the return value of the rule, named `_retval`. The type of `_retval` varies depending on which object model element the rule is associated with.  That is used to map the parse tree to the object model. The semantic actions embedded in the generated grammar build this object model.
 
-## Algorithm 1: Processing root concepts
+## Algorithm 1: Processing top-level concepts
 
-The algorithm begins with iterating over the root concepts in the inheritance hierarchy - those that do not have a parent. For each root concept, a rule is created and every concrete concept that is a direct or indirect child of it is translated into a list of alternatives according to [algorithm 2](#algorithm-2-translating-a-concrete-concept-to-a-list-of-alternatives). These lists of alternatives are then joined together into a single list of alternatives.
+Implementated in methods `Grammar translate()` and `void processTopLevelConcept(Concept concept)` of `ModelTranslator`.
 
-Once a root concept is translated into a list of alternatives, it still requires further processing:
+The algorithm begins with iterating over the top-level concepts in the inheritance hierarchy - those that do not have a parent. For each top-level concept, a rule is created and every concrete concept that is a direct or indirect child of it is translated into a list of alternatives according to [algorithm 2](#algorithm-2-translating-a-concrete-concept-to-a-list-of-alternatives). These lists of alternatives are then joined together into a single list of alternatives.
+
+Once a top-level concept is translated into a list of alternatives, it still requires further processing:
 1. Creating a parentheses alternative, if required.
 2. Resolving operator precedence.
 
-If the root concept is annotated with `@Parentheses`, an alternative in the form of `LPAR nonterminal RPAR` is prepended to the list of alternatives. The nonterminal symbol refers to the root concept rule itself. `LPAR` and `RPAR` refer to the tokens of the left and right parenthesis, respectively. The semantic action for this alternative assigns the return value of the `nonterminal` node to the return value of the root concept rule. Here is an example of a parentheses alternative in an expression language:
+If the top-level concept is annotated with `@Parentheses`, an alternative in the form of `LPAR nonterminal RPAR` is prepended to the list of alternatives. The nonterminal symbol refers to the top-level concept rule itself. `LPAR` and `RPAR` refer to the tokens of the left and right parenthesis, respectively. The semantic action for this alternative assigns the return value of the `nonterminal` node to the return value of the top-level concept rule. Here is an example of a parentheses alternative in an expression language:
 
 ```antlr
 T_LPAR nt_expression T_RPAR
@@ -114,10 +116,12 @@ expr op=(PLUS | MINUS) expr
     }
 }
 ```
-When all root concepts rules are generated, the following problem needs to be addressed: concept A _inherits_ from abstract concept B and another concept C _has_ concept A. Since the RHS of the rule A was merged into the rule B, a new rule for the concept A must be created. This is solved as follows:
+See method `Alternative mergeOperatorAlternatives(List<Alternative> alts)` for implementation details.
+
+When all top-level concepts rules are generated, the following problem needs to be addressed: concept A _inherits_ from abstract concept B and another concept C _has_ concept A. Since the RHS of the rule A was merged into the rule B, a new rule for the concept A must be created. This is solved as follows:
 
 1. Find out constructor parameters with a reference type or a list/set/array type with an inner reference type.
-2. If that reference type associates with a concept without a rule, create a rule for it according to the algorithm for processing root concepts.
+2. If that reference type associates with a concept without a rule, create a rule for it according to the algorithm for processing top-level concepts.
 
 Lastly, a new _main_ rule is a created that wraps the starting rule:
 ```antlr
@@ -129,6 +133,8 @@ main returns [StartingConcept _retval] :
 It features a special `EOF` token at the end which forces the entire input sentence to be taken into account instead of possibly just a part of it. In other words, it disallows "garbage" after the text matching the starting rule. 
 
 ## Algorithm 2: Translating a concrete concept to a list of alternatives
+
+Implemented in method `List<Alternative> processConcreteConcept(Concept concept)` of `ModelTranslator`.
 
 This algorithm takes a concrete concept as input and produces a list of alternatives as output. The notations (constructors or factory methods) of the concept are iterated over. Each notation represents a single alternative in the output list.
 
@@ -152,6 +158,8 @@ Finally, if the parameter part's type is a _collection/array type_, a new rule i
 ```antlr
 (innerRule (SEP innerRule)* )?
 ```
+
+See method `SequencePart generateListGrammar(String elemRule, Range range, String sepToken)` for all possible cases.
 
 If the inner type is a reference type, `innerRule` refers to a concept rule; otherwise it refers to a token. At this time the inner type may not be another collection/array type. The semantic action of the new rule asks ANTLR4 for a list of nodes associated with the symbol `innerRule` via the expression `$ctx.innerRule()` and converts it to a list, set or array of concepts or primitives/strings depending on the exact parameter type. For example, for an array of `Concept` objects the action may look like this:
 
