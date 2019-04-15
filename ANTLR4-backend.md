@@ -30,3 +30,4 @@ The backend consists of the following classes:
 * Package `model`: Abstract representation of the ANTLR4 grammar.
   * `Element`: Interface for model elements. The `String generate()` method generates a textual representation of the element.
   * `Grammar`: Root element. Contains grammar name, parser class header (used to specify the package), list of parser rules, and list of implicit tokens (those without a matching lexer rule; used for implementing custom lexers).
+  * `ParserRule`: Represents a parser rule. Contains the rule name (symbol), `returns [...]` construct for declaration of return value of the rule's context object, and rule body (`Part`).
