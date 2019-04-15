@@ -90,6 +90,13 @@ Once a root concept is translated into a list of alternatives, it still requires
 1. Creating a parentheses alternative, if required.
 2. Resolving operator precedence.
 
-If the root concept is annotated with `@Parentheses`, an alternative in the form of `LPAR nonterminal RPAR` is prepended to the list of alternatives. The nonterminal symbol refers to the root concept rule itself. The semantic action for this alternative assigns the return value of `nonterminal` to the return value of the root concept rule.
+If the root concept is annotated with `@Parentheses`, an alternative in the form of `LPAR nonterminal RPAR` is prepended to the list of alternatives. The nonterminal symbol refers to the root concept rule itself. The semantic action for this alternative assigns the return value of the `nonterminal` node to the return value of the root concept rule. Here is an example of a parentheses alternative in an expression language:
+
+```
+T_LPAR nt_expression T_RPAR
+{
+  $_retval = $nt_expression._retval;
+}
+```
 
 ## Algorithm 2: Translating a concrete concept to a list of alternatives
