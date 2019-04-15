@@ -81,3 +81,15 @@ The grammar generation consists of two phases:
 2. Generating rules for concepts that are _not_ roots in the inheritance hierarchy and do not have their own rule due to the merging mentioned above, but require that rule due to being in a composition relationship with some other concept.
 
 The context class of each rule is extended with a custom field for the return value of the rule, named `_retval`. The type of `_retval` varies depending on which object model element the rule is associated with.  That is used to map the parse tree to the object model. The semantic actions embedded in the generated grammar build this object model.
+
+## Algorithm 1: Processing root concepts
+
+The algorithm begins with iterating over the root concepts in the inheritance hierarchy - those that do not have a parent. For each root concept, a rule is created and every concrete concept that is a direct or indirect child of it is translated into a list of alternatives according to [algorithm 2](#algorithm-2-translating-a-concrete-concept-to-a-list-of-alternatives). These lists of alternatives are then joined together into a single list of alternatives.
+
+Once a root concept is translated into a list of alternatives, it still requires further processing:
+1. Creating a parentheses alternative, if required.
+2. Resolving operator precedence.
+
+If the root concept is annotated with `@Parentheses`, an alternative in the form of `LPAR nonterminal RPAR` is prepended to the list of alternatives. The nonterminal symbol refers to the root concept rule itself. The semantic action for this alternative assigns the return value of `nonterminal` to the return value of the root concept rule.
+
+## Algorithm 2: Translating a concrete concept to a list of alternatives
