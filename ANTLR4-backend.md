@@ -31,3 +31,5 @@ The backend consists of the following classes:
   * `Element`: Interface for model elements. The `String generate()` method generates a textual representation of the element.
   * `Grammar`: Root element. Contains grammar name, parser class header (used to specify the package), list of parser rules, and list of implicit tokens (those without a matching lexer rule; used for implementing custom lexers).
   * `ParserRule`: Represents a parser rule. Contains the rule name (symbol), `returns [...]` construct for declaration of return value of the rule's context object, and rule body (`Part`).
+  * `Part`: Part of a rule's RHS. Contains semantic actions before and after the part, associativity specification (unspecified, left or right), part label (for referencing in semantic actions), and a parent part. There are several kinds of parts:
+    * `RulePart`: Represents a reference to a rule. Contains the rule symbol.
