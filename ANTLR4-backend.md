@@ -33,3 +33,9 @@ The backend consists of the following classes:
   * `ParserRule`: Represents a parser rule. Contains the rule name (symbol), `returns [...]` construct for declaration of return value of the rule's context object, and rule body (`Part`).
   * `Part`: Part of a rule's RHS. Contains semantic actions before and after the part, associativity specification (unspecified, left or right), part label (for referencing in semantic actions), and a parent part. There are several kinds of parts:
     * `RulePart`: Represents a reference to a rule. Contains the rule symbol.
+    * `ZeroOrOnePart`: Represents a subrule for matching an inner part 0 or 1 times, e.g. `(x)?`.
+    * `ZeroOrMorePart`: Ditto for 0 or more times, e.g. `(x)*`.
+    * `OneOrMorePart`: Ditto for 1 or more times, e.g. `(x)+`.
+    * `CompositePart`: Abstract part consisting of multiple parts.
+      * `AlternativePart`: Represents a list of alternatives, e.g. `x | y | z`.
+      * `SequencePart`: Represents a sequence of parts, e.g. `x y z`.
