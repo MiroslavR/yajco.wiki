@@ -165,6 +165,11 @@ $_retval = $ctx.concept()
 At this point all the notation parts are processed and the alternative and the argument list are filled. For making the final semantic action of the alternative, the expressions in the argument list are joined together in a constructor or factory method call. The object model element produced by the constructor is registered in the reference resolver and assigned as the return value of the concept rule. The action may look like this:
 
 ```java
+// For a constructor
 $_retval = yajco.ReferenceResolver.getInstance().register(
     new Concept(arg1, arg2, ...), arg1, arg2, ...);
+
+// For a factory method
+$_retval = yajco.ReferenceResolver.getInstance().register(
+    new Concept.factoryMethod(arg1, arg2, ...), arg1, arg2, ...);
 ```
