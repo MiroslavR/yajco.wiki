@@ -44,7 +44,7 @@ The backend consists of the following classes:
 
 This sections describes the Apache Velocity templates used for class generation.
 
-## `Parser.javavm`
+## `Parser.java.vm`
 Template for the parser wrapper, which provides ANTLR-independent interface and completes reference resolution after the ANTLR-generated parser is done parsing.
 
 Parameters:
@@ -55,13 +55,13 @@ Parameters:
   * `mainElementClassName`: Class name of the main element of the user domain model.
   * `returnVarName`: Name of the return value variable tied to context objects used to map the parser tree to the object model.
 
-## `ParserException.javavm`
+## `ParserException.java.vm`
 Template for the parser exception class.
 
 Parameters:
   * `parserPackageName`: Package name where the parser wrapper resides.
 
-## `Lexer.javavm`
+## `Lexer.java.vm`
 
 Template for the lexer class, which is concerned with:
   1. Instantiating the YAJCo lexer with language-dependent token types and skips.
