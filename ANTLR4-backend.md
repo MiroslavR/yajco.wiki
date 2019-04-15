@@ -173,3 +173,11 @@ $_retval = yajco.ReferenceResolver.getInstance().register(
 $_retval = yajco.ReferenceResolver.getInstance().register(
     new Concept.factoryMethod(arg1, arg2, ...), arg1, arg2, ...);
 ```
+One special case are enum concepts, which are defined by an enum class. All notations of these concepts contain exactly one keyword part pertaining to one of the enum constants. The generated RHS of an enum concept rule looks like this:
+
+```antlr
+CONSTANT1 { $_retval = EnumClass.CONSTANT1; }
+    |
+CONSTANT2 { $_retval = EnumClass.CONSTANT2; }
+   ...
+```
