@@ -1,7 +1,7 @@
 # Introduction
 This page is a system guide for the ANTLR4 backend. ANTLR4 is an _ALL(*)_ parser generator. You can read more about it on [its official website](https://www.antlr.org/).
 
-The backend resides in the `yajco-antlr4-parser-generator-module` project and `yajco.generator.parsergen.antlr4` package. To use it, add the following dependencies to your language project:
+The backend resides in the `yajco-antlr4-parser-generator-module` project and `yajco.generator.parsergen.antlr4` package. To use it, add the following dependencies to your language project (replace version):
 
 ```xml
 <dependencies>
