@@ -24,6 +24,9 @@ The backend consists of the following classes:
 * `Antlr4CompilerGenerator`: The main class implementing the `CompilerGenerator` interface. It is concerned with:
   1. Invoking the grammar generator and the ANTLR4 tool for generating a parser.
   2. Generating the lexer (lexical analyser), parser wrapper and parse exception classes from templates.
-* `translator.ModelTranslator`: The grammar generator. Generates an ANTLR4 grammar model based on the language model, parser class name and parser package name.
-* `translator.LabelProvider`: Provides unique labels to elements within alternatives in generated grammars for distinction in semantic actions.
+* Package `translator`:
+  * `ModelTranslator`: The grammar generator. Generates an ANTLR4 grammar model based on the language model, parser class name and parser package name.
+  * `LabelProvider`: Provides unique labels to elements within alternatives in generated grammars for distinction in semantic actions.
 * Package `model`: Abstract representation of the ANTLR4 grammar.
+  * `Element`: Interface for model elements. The `String generate()` method generates a textual representation of the element.
+  * `Grammar`: Root element. Contains grammar name, parser class header (used to specify the package), list of parser rules, and list of implicit tokens (those without a matching lexer rule; used for implementing custom lexers).
