@@ -105,6 +105,25 @@ If you do not use `@Token` annotation YAJCo derives names of tokens from names o
 
 Examples of usage of `@Token` annotation are in all provided [examples](https://github.com/kpi-tuke/yajco-examples) as it is common task to mark parameters as input values.
 
+## Enum concepts ##
+
+YAJCo has special support for Java enum types, which describe enum concepts. Each enum constant represents a single-token notation of the concept. In the grammar it is represented by a list of alternatives of constant tokens. The name of the constant or, if it exists, the `@Token` annotation applied on the constant determines which token corresponds to the constant. It can be either be a reference to a named token definition, or an in-place token definition.
+
+For example, if your language can specify a compass direction, which can be north, east, south or west, you would create an enum type `Direction`:
+
+```java
+public enum Direction {
+    NORTH,
+    EAST,
+    SOUTH,
+    WEST
+}
+```
+```
+EBNF:
+Direction ::= <NORTH> | <EAST> | <SOUTH> | <WEST>
+```
+
 # YAJCo annotations #
 In next section we will describe each annotation usable in YAJCo language specification.
 
