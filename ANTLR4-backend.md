@@ -149,7 +149,7 @@ If a _keyword part_ is found, a terminal/token symbol is added to the alternativ
 
 If a _constructor parameter_ part is found, a terminal or nonterminal symbol is added to the alternative depending on the parameter's type.
 
-Firstly, if the parameter part's type is _primitive_ or `String`, it is going to be a terminal symbol. If the parameter is annotated with `@Token`, the symbol is taken from the annotation; otherwise, the symbol is deduced from the parameter name. An expression for getting the text of the token is added to the argument list: `$ctx.TOKEN.getText()`. If the type is `String`, the token text is taken as is; otherwise it goes through conversion to string, e.g. `Integer.parseInt(...)` for `int`.
+Firstly, if the parameter part's type is _primitive_ or `String`, it is going to be a terminal symbol. If the parameter is annotated with `@Token`, the symbol is taken from the annotation; otherwise, the symbol is deduced from the parameter name. An expression for getting the text of the token is added to the argument list: `$ctx.TOKEN.getText()`. If the type is `String`, the token text is taken as is; otherwise it goes through conversion, e.g. `Integer.parseInt(...)` for `int`.
 
 Secondly, if the parameter part's type is a _reference type_ (concept class type), a nonterminal symbol for the concept is added to the alternative. An expression for getting the return value of the concept rule is added to the argument list: `$ctx.conceptRule._retval`. To reiterate, the field `_retval` is used to map the parse tree to the object model.
 
