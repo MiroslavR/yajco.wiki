@@ -430,6 +430,8 @@ Parameters:
 
 Used as part of configuration in `@Parser` annotation parameter `tokens`.
 
+If the regular expression contains groups, the text of a matched token corresponds to the first group with a successful match. Otherwise, if no groups are present, the text corresponds to the whole pattern. For example, for a string literal with a regular expression `"([ˆ"]*)"` and input sentence `"abc"`, the matched token text would be `abc`, not `"abc"`.
+
 ### `@Skip` ###
 Parameters:
   * `String value();`
